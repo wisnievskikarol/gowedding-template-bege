@@ -1,0 +1,816 @@
+/* ═══════════════════════════════════════════════════════════════
+   EDITORIAL LUXURY WEDDING THEME
+   Elegant Minimalism / Modern Classic Design System
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────────
+   SAFARI/iOS ANIMATION FALLBACK
+   Ensures content is visible even if Framer Motion fails
+   ───────────────────────────────────────────────────────────────── */
+@supports (-webkit-touch-callout: none) {
+  /* Force visibility for elements that might be stuck at opacity: 0 */
+  main > div,
+  section,
+  header,
+  article {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
+}
+
+/* Fallback for all browsers - animate after delay if JS fails */
+@keyframes forceVisible {
+  to {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+}
+
+/* Apply to main content areas after a delay */
+main {
+  animation: forceVisible 0.01ms 4s forwards;
+}
+
+main > * {
+  animation: forceVisible 0.01ms 4s forwards;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   CSS VARIABLES - LUXURY COLOR PALETTE
+   ───────────────────────────────────────────────────────────────── */
+:root {
+  /* Primary Background Colors - Beige Light Palette */
+  --editorial-cream: #fdfbf7;
+  --editorial-ivory: #f9f7f1;
+  --editorial-linen: #f0eee6;
+  --editorial-champagne: #ece8e0;
+  --editorial-sand: #e2ddd5;
+
+  /* Typography Colors - Dark Text on Light */
+  --editorial-charcoal: #2a2a2a;
+  --editorial-graphite: #3d3d3d;
+  --editorial-slate: #5c5c5c;
+  --editorial-stone: #7a7a7a;
+  --editorial-muted: #999999;
+
+  /* Accent Colors - Gold & Sage */
+  --editorial-gold: #b89650;
+  --editorial-rose: #d4b896;
+  --editorial-sage: #5a7a6a;
+  --editorial-blush: #e0d6ce;
+
+  /* Functional Colors */
+  --editorial-border: rgba(184, 150, 80, 0.2);
+  --editorial-border-hover: rgba(184, 150, 80, 0.4);
+  --editorial-shadow: rgba(0, 0, 0, 0.05);
+  --editorial-overlay: rgba(253, 251, 247, 0.9);
+
+  /* Typography Scale - Golden Ratio */
+  --text-xs: 0.75rem; /* 12px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: 1rem; /* 16px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-xl: 1.25rem; /* 20px */
+  --text-2xl: 1.5rem; /* 24px */
+  --text-3xl: 1.875rem; /* 30px */
+  --text-4xl: 2.25rem; /* 36px */
+  --text-5xl: 3rem; /* 48px */
+  --text-6xl: 3.75rem; /* 60px */
+  --text-7xl: 4.5rem; /* 72px */
+  --text-8xl: 6rem; /* 96px */
+  --text-9xl: 8rem; /* 128px */
+  --text-hero: clamp(4rem, 12vw, 10rem);
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  --space-40: 10rem;
+  --space-section: clamp(4rem, 10vw, 8rem);
+
+  /* Line Heights */
+  --leading-none: 1;
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 2;
+
+  /* Letter Spacing */
+  --tracking-tighter: -0.05em;
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+  --tracking-widest: 0.1em;
+  --tracking-editorial: 0.2em;
+
+  /* Animation Timing */
+  --ease-elegant: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Duration */
+  --duration-fast: 200ms;
+  --duration-normal: 400ms;
+  --duration-slow: 600ms;
+  --duration-slower: 800ms;
+  --duration-slowest: 1200ms;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   TYPOGRAPHY FOUNDATIONS
+   ───────────────────────────────────────────────────────────────── */
+
+/* Editorial Serif - For Headlines */
+.font-editorial {
+  font-family: "Cormorant Garamond", "Playfair Display", "Times New Roman",
+    serif;
+  font-weight: 300;
+  font-feature-settings: "kern", "liga", "calt";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Clean Sans - For Body Text */
+.font-clean {
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 300;
+  font-feature-settings: "kern", "liga", "ss01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Display Typography */
+.text-hero-display {
+  font-size: var(--text-hero);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-tight);
+  font-weight: 300;
+}
+
+.text-editorial-h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  font-weight: 300;
+}
+
+.text-editorial-h2 {
+  font-size: clamp(1.875rem, 4vw, 3rem);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-normal);
+  font-weight: 300;
+}
+
+.text-editorial-h3 {
+  font-size: clamp(1.25rem, 2.5vw, 1.875rem);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-normal);
+  font-weight: 400;
+}
+
+.text-editorial-body {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  letter-spacing: var(--tracking-normal);
+  font-weight: 300;
+}
+
+.text-editorial-caption {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.text-editorial-overline {
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-editorial);
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   EDITORIAL ANIMATIONS - LUXURY REVEAL
+   ───────────────────────────────────────────────────────────────── */
+
+/* Fade In Up - Primary entrance animation */
+@keyframes editorialFadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade In - Gentle reveal */
+@keyframes editorialFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Scale In - Elegant zoom */
+@keyframes editorialScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Slide In Left */
+@keyframes editorialSlideLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Slide In Right */
+@keyframes editorialSlideRight {
+  0% {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Letter by Letter reveal */
+@keyframes editorialLetterReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) rotateX(-10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+  }
+}
+
+/* Line expansion */
+@keyframes editorialLineExpand {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+/* Gentle parallax float */
+@keyframes editorialFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* Subtle image zoom */
+@keyframes editorialImageZoom {
+  0% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Animation Classes */
+.animate-editorial-fade-up {
+  animation: editorialFadeInUp var(--duration-slower) var(--ease-out-expo)
+    forwards;
+}
+
+.animate-editorial-fade-in {
+  animation: editorialFadeIn var(--duration-slow) var(--ease-smooth) forwards;
+}
+
+.animate-editorial-scale-in {
+  animation: editorialScaleIn var(--duration-slower) var(--ease-elegant)
+    forwards;
+}
+
+.animate-editorial-slide-left {
+  animation: editorialSlideLeft var(--duration-slow) var(--ease-out-expo)
+    forwards;
+}
+
+.animate-editorial-slide-right {
+  animation: editorialSlideRight var(--duration-slow) var(--ease-out-expo)
+    forwards;
+}
+
+.animate-editorial-float {
+  animation: editorialFloat 6s ease-in-out infinite;
+}
+
+.animate-editorial-image-zoom {
+  animation: editorialImageZoom 1.5s var(--ease-smooth) forwards;
+}
+
+/* Stagger delays */
+.delay-100 {
+  animation-delay: 100ms;
+}
+.delay-200 {
+  animation-delay: 200ms;
+}
+.delay-300 {
+  animation-delay: 300ms;
+}
+.delay-400 {
+  animation-delay: 400ms;
+}
+.delay-500 {
+  animation-delay: 500ms;
+}
+.delay-600 {
+  animation-delay: 600ms;
+}
+.delay-700 {
+  animation-delay: 700ms;
+}
+.delay-800 {
+  animation-delay: 800ms;
+}
+.delay-1000 {
+  animation-delay: 1000ms;
+}
+
+/* Initial hidden state */
+.reveal-hidden {
+  opacity: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   DECORATIVE ELEMENTS
+   ───────────────────────────────────────────────────────────────── */
+
+/* Elegant divider line */
+.divider-editorial {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.divider-editorial::before,
+.divider-editorial::after {
+  content: "";
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--editorial-gold) 50%,
+    transparent 100%
+  );
+  opacity: 0.5;
+}
+
+/* Botanical leaf divider */
+.divider-botanical {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem 0;
+}
+
+.divider-botanical::before,
+.divider-botanical::after {
+  content: "";
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--editorial-sage) 50%,
+    transparent 100%
+  );
+  opacity: 0.4;
+}
+
+.divider-botanical-icon {
+  width: 24px;
+  height: 24px;
+  opacity: 0.5;
+  color: var(--editorial-sage);
+}
+
+/* Corner ornaments for sections */
+.corner-ornament {
+  position: relative;
+}
+
+.corner-ornament::before,
+.corner-ornament::after {
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--editorial-gold);
+  opacity: 0.25;
+}
+
+.corner-ornament::before {
+  top: 0;
+  left: 0;
+  border-right: none;
+  border-bottom: none;
+}
+
+.corner-ornament::after {
+  bottom: 0;
+  right: 0;
+  border-left: none;
+  border-top: none;
+}
+
+/* Diamond ornament */
+.ornament-diamond {
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  border: 1px solid var(--editorial-gold);
+  opacity: 0.6;
+}
+
+/* Ornamental dot */
+.ornament-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--editorial-gold);
+  opacity: 0.5;
+}
+
+/* Thin decorative border */
+.border-editorial {
+  border: 1px solid var(--editorial-border);
+}
+
+.border-editorial-hover:hover {
+  border-color: var(--editorial-border-hover);
+}
+
+/* Editorial card shadow */
+.shadow-editorial {
+  box-shadow:
+    0 1px 2px var(--editorial-shadow),
+    0 4px 12px var(--editorial-shadow);
+}
+
+.shadow-editorial-lg {
+  box-shadow:
+    0 2px 4px var(--editorial-shadow),
+    0 12px 40px var(--editorial-shadow);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   IMAGE TREATMENTS
+   ───────────────────────────────────────────────────────────────── */
+
+/* Black & White / Desaturated Images with green tint */
+.image-editorial {
+  filter: grayscale(20%) contrast(1.05) brightness(1.02) sepia(10%)
+    hue-rotate(80deg);
+  transition: filter var(--duration-slow) var(--ease-smooth);
+}
+
+.image-editorial:hover {
+  filter: grayscale(0%) contrast(1.02) brightness(1) sepia(5%) hue-rotate(40deg);
+}
+
+/* Subtle sepia tone */
+.image-vintage {
+  filter: sepia(15%) saturate(0.9) contrast(1.02);
+}
+
+/* Botanical green overlay */
+.image-botanical {
+  position: relative;
+}
+
+.image-botanical::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(8, 31, 24, 0.15) 0%,
+    transparent 50%,
+    rgba(92, 133, 116, 0.1) 100%
+  );
+  pointer-events: none;
+}
+
+/* Image container with breathing space */
+.image-breathe {
+  padding: var(--space-8);
+  background: var(--editorial-cream);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   SECTION LAYOUTS
+   ───────────────────────────────────────────────────────────────── */
+
+.section-editorial {
+  padding-top: var(--space-section);
+  padding-bottom: var(--space-section);
+  padding-left: var(--space-6);
+  padding-right: var(--space-6);
+}
+
+.section-editorial-xl {
+  padding-top: calc(var(--space-section) * 1.5);
+  padding-bottom: calc(var(--space-section) * 1.5);
+}
+
+.container-editorial {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.container-editorial-narrow {
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.container-editorial-wide {
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   BUTTON STYLES
+   ───────────────────────────────────────────────────────────────── */
+
+.btn-editorial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--editorial-gold);
+  background: transparent;
+  border: 1px solid var(--editorial-gold);
+  transition: all var(--duration-normal) var(--ease-smooth);
+  cursor: pointer;
+}
+
+.btn-editorial:hover {
+  background: var(--editorial-gold);
+  color: var(--editorial-cream);
+}
+
+.btn-editorial-filled {
+  background: var(--editorial-gold);
+  color: var(--editorial-cream);
+  border: 1px solid var(--editorial-gold);
+}
+
+.btn-editorial-filled:hover {
+  background: var(--editorial-rose);
+  border-color: var(--editorial-rose);
+}
+
+/* New: Gold outline button with inner glow */
+.btn-editorial-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4) var(--space-10);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  letter-spacing: var(--tracking-editorial);
+  text-transform: uppercase;
+  color: var(--editorial-charcoal);
+  background: linear-gradient(
+    135deg,
+    rgba(198, 166, 109, 0.1) 0%,
+    transparent 100%
+  );
+  border: 1px solid var(--editorial-gold);
+  box-shadow: inset 0 0 20px rgba(198, 166, 109, 0.05);
+  transition: all var(--duration-normal) var(--ease-smooth);
+  cursor: pointer;
+}
+
+.btn-editorial-gold:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(198, 166, 109, 0.2) 0%,
+    rgba(198, 166, 109, 0.05) 100%
+  );
+  box-shadow:
+    inset 0 0 30px rgba(198, 166, 109, 0.1),
+    0 4px 20px rgba(198, 166, 109, 0.15);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   SCROLL INDICATOR
+   ───────────────────────────────────────────────────────────────── */
+
+.scroll-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--editorial-muted);
+}
+
+.scroll-indicator-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(
+    to bottom,
+    var(--editorial-charcoal) 0%,
+    transparent 100%
+  );
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scaleY(1.1);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   RESPONSIVE UTILITIES
+   ───────────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  :root {
+    --space-section: 3rem;
+    --text-hero: clamp(2.5rem, 14vw, 4rem);
+  }
+
+  /* Mobile typography adjustments */
+  .text-hero-display {
+    font-size: clamp(2.5rem, 14vw, 4rem);
+    letter-spacing: -0.02em;
+  }
+
+  .text-editorial-h1 {
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
+  }
+
+  .text-editorial-h2 {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+  }
+
+  .text-editorial-h3 {
+    font-size: clamp(1.125rem, 4vw, 1.5rem);
+  }
+
+  .text-editorial-body {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+
+  .text-editorial-caption {
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+  }
+
+  .text-editorial-overline {
+    font-size: 0.625rem;
+    letter-spacing: 0.15em;
+  }
+
+  /* Mobile section spacing */
+  .section-editorial {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .section-editorial-xl {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  /* Container adjustments */
+  .container-editorial,
+  .container-editorial-narrow,
+  .container-editorial-wide {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Button mobile */
+  .btn-editorial,
+  .btn-editorial-filled {
+    padding: 0.875rem 1.5rem;
+    font-size: 0.75rem;
+    width: 100%;
+  }
+
+  .hide-mobile {
+    display: none;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  :root {
+    --space-section: 2.5rem;
+    --text-hero: clamp(2rem, 15vw, 3rem);
+  }
+
+  .text-hero-display {
+    font-size: clamp(2rem, 15vw, 3rem);
+  }
+
+  .section-editorial {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .hide-desktop {
+    display: none;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   MOBILE-SPECIFIC COMPONENT STYLES
+   ───────────────────────────────────────────────────────────────── */
+
+/* Mobile countdown numbers */
+@media (max-width: 768px) {
+  .countdown-number-mobile {
+    font-size: 2.5rem !important;
+  }
+}
+
+/* Mobile FAQ answer padding */
+@media (max-width: 768px) {
+  .faq-answer-mobile {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* Touch-friendly tap targets */
+@media (max-width: 768px) {
+  button,
+  a,
+  [role="button"] {
+    min-height: 44px;
+  }
+}

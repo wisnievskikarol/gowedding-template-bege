@@ -1,0 +1,381 @@
+/* ═══════════════════════════════════════════════════════════════
+   EDITORIAL LUXURY WEDDING - Global Styles
+   Elegant Minimalism / Modern Classic Design System
+   ═══════════════════════════════════════════════════════════════ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Google Fonts - Editorial Typography */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@200;300;400;500&display=swap");
+
+/* Import editorial design system */
+@import "../styles/editorial.css";
+
+/* Safari animation fix - ensure content is visible as fallback */
+@supports (-webkit-touch-callout: none) {
+  /* iOS Safari specific fixes */
+  .motion-safe\:animate-fadeIn,
+  [style*="opacity: 0"] {
+    animation: safariReveal 0.01s 3s forwards;
+  }
+
+  @keyframes safariReveal {
+    to {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
+
+/* Reduced motion preference - show content immediately */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Global scroll behavior */
+* {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+body {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-weight: 300;
+  font-feature-settings: "kern", "liga", "ss01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--editorial-cream);
+  color: var(--editorial-charcoal);
+}
+
+/* Editorial font utility */
+.font-editorial {
+  font-family: "Cormorant Garamond", "Georgia", serif;
+  font-weight: 300;
+}
+
+.font-clean {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-weight: 300;
+}
+
+/* Legacy support */
+.font-Bellefair {
+  font-family: "Cormorant Garamond", "Georgia", serif !important;
+  font-weight: 300;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   EDITORIAL COLOR PALETTE
+   ───────────────────────────────────────────────────────────────── */
+:root {
+  /* Legacy support */
+  --color-primary: #fdfbf7;
+  --color-secondary: #2a2a2a;
+
+  /* Editorial palette - Beige Light Mode */
+  --editorial-cream: #fdfbf7;
+  --editorial-ivory: #f9f7f1;
+  --editorial-linen: #f0eee6;
+  --editorial-champagne: #ece8e0;
+  --editorial-sand: #e2ddd5;
+
+  /* Typography - Dark Text on Light */
+  --editorial-charcoal: #2a2a2a;
+  --editorial-graphite: #3d3d3d;
+  --editorial-slate: #5c5c5c;
+  --editorial-stone: #7a7a7a;
+  --editorial-muted: #999999;
+
+  /* Accent Colors */
+  --editorial-gold: #b89650;
+  --editorial-rose: #d4b896;
+  --editorial-sage: #5a7a6a;
+  --editorial-blush: #e0d6ce;
+
+  /* Functional */
+  --editorial-border: rgba(184, 150, 80, 0.2);
+  --editorial-border-hover: rgba(184, 150, 80, 0.4);
+  --editorial-shadow: rgba(0, 0, 0, 0.05);
+}
+
+/* Animacje wejścia */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rotateIn {
+  from {
+    opacity: 0;
+    transform: rotate(-10deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+/* Delikatne pulsowanie */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Świecenie */
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 5px rgba(41, 50, 56, 0.1),
+      inset 0 0 0 rgba(249, 244, 237, 0);
+  }
+  50% {
+    box-shadow:
+      0 0 15px rgba(41, 50, 56, 0.15),
+      inset 0 0 5px rgba(249, 244, 237, 0.1);
+  }
+}
+
+/* Gradient animation */
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Floating animation */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes floatReverse {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(20px);
+  }
+}
+
+/* Klasy utility do animacji */
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-fade-in-down {
+  animation: fadeInDown 0.6s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.6s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.6s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.6s ease-out forwards;
+}
+
+.animate-rotate-in {
+  animation: rotateIn 0.6s ease-out forwards;
+}
+
+.animate-pulse-gentle {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-glow {
+  animation: glow 3s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 4s ease-in-out infinite;
+}
+
+/* Gradient backgrounds */
+.gradient-primary-to-secondary {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    rgba(249, 244, 237, 0.8) 50%,
+    rgba(41, 50, 56, 0.05) 100%
+  );
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+}
+
+/* Efekty na hover dla linków */
+a {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+/* Smooth shadows */
+.shadow-elegant {
+  box-shadow:
+    0 20px 25px -5px rgba(41, 50, 56, 0.08),
+    0 10px 10px -5px rgba(41, 50, 56, 0.04);
+}
+
+.shadow-elegant-sm {
+  box-shadow:
+    0 4px 6px -1px rgba(41, 50, 56, 0.05),
+    0 2px 4px -1px rgba(41, 50, 56, 0.03);
+}
+
+/* Backdrop blur enhancement */
+.backdrop-blur-xl {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-smooth-slow {
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Decorative line animation */
+@keyframes expandWidth {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-expand-width {
+  animation: expandWidth 0.8s ease-out forwards;
+}
+
+/* Stagger animation helper */
+.stagger-1 {
+  animation-delay: 0.1s;
+}
+.stagger-2 {
+  animation-delay: 0.2s;
+}
+.stagger-3 {
+  animation-delay: 0.3s;
+}
+.stagger-4 {
+  animation-delay: 0.4s;
+}
+.stagger-5 {
+  animation-delay: 0.5s;
+}
+
+/* Eleganckie separatory */
+.divider-elegant {
+  position: relative;
+  text-align: center;
+  color: var(--editorial-border);
+}
+
+.divider-elegant::before,
+.divider-elegant::after {
+  content: "";
+  display: inline-block;
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, currentColor, transparent);
+  position: relative;
+  vertical-align: middle;
+  margin: 0 12px;
+}
